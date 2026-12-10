@@ -46,15 +46,19 @@
         </svg>
         <div class="medidor-numero"><span id="scoreNum">—</span><small>/100</small></div>
         <div id="faixaBadge" class="faixa vazia">aguardando análise</div>
+        <div class="confiabilidade" id="confiabilidade" hidden>
+          <span class="confiabilidade-num" id="confiabilidadeNum">—</span>
+          <span class="confiabilidade-rotulo">de confiabilidade estimada</span>
+        </div>
       </div>
       <div class="componentes">
         <div class="comp">
-          <span>Sinais de golpe (regras) · 65%</span>
+          <span>Sinais de golpe (regras) · <span id="pesoRegras">50%</span></span>
           <div class="barra"><div id="barraRegras"></div></div>
           <b id="valRegras">—</b>
         </div>
         <div class="comp">
-          <span>Linguagem suspeita (modelo) · 35%</span>
+          <span>Linguagem suspeita (modelo) · <span id="pesoNB">50%</span></span>
           <div class="barra"><div id="barraNB"></div></div>
           <b id="valNB">—</b>
         </div>

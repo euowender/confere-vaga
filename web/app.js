@@ -87,11 +87,11 @@ function orientacoes(faixa, hits) {
   return base[faixa.classe] || base.baixo;
 }
 
-function animarNumero(el, alvo) {
+function animarNumero(el, alvo, sufixo = "") {
   const ini = performance.now(), dur = 900;
   function passo(t) {
     const p = Math.min(1, (t - ini) / dur);
-    el.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
+    el.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3))) + sufixo;
     if (p < 1) requestAnimationFrame(passo);
   }
   requestAnimationFrame(passo);
@@ -102,7 +102,7 @@ function analisar() {
   if (!texto || !MODELO) return;
   const { hits, spans, score: scoreRegras } = aplicarRegras(texto);
   const probNB = pontuarNB(texto);
-  const blend = (modelo && modelo.blend) || { rule_weight: 0.5, nb_weight: 0.5 };
+  const blend = (MODELO && MODELO.blend) || { rule_weight: 0.5, nb_weight: 0.5 };
   const score = Math.round(Math.max(0, Math.min(100, blend.rule_weight * scoreRegras + blend.nb_weight * probNB * 100)));
   const faixa = faixaDe(score);
 
@@ -113,6 +113,14 @@ function analisar() {
   const badge = $("faixaBadge");
   badge.textContent = "risco " + faixa.nome;
   badge.className = "faixa " + faixa.classe;
+
+  const confianca = 100 - score;
+  const blocoConf = $("confiabilidade");
+  blocoConf.hidden = false;
+  animarNumero($("confiabilidadeNum"), confianca, "%");
+  blocoConf.style.color = confianca >= 65 ? "#0e7c4a" : confianca >= 40 ? "#b7791f" : "#c0392b";
+  $("pesoRegras").textContent = Math.round(blend.rule_weight * 100) + "%";
+  $("pesoNB").textContent = Math.round(blend.nb_weight * 100) + "%";
 
   $("barraRegras").style.width = scoreRegras + "%";
   $("valRegras").textContent = Math.round(scoreRegras);
