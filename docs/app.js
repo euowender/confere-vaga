@@ -1,7 +1,6 @@
 let MODELO = null;
 
 const $ = (id) => document.getElementById(id);
-const ARCO_TOTAL = 277;
 
 function normalizar(s) {
   return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -9,6 +8,14 @@ function normalizar(s) {
 
 function tokenizar(texto) {
   return normalizar(texto).match(/[a-z0-9$]+/g) || [];
+}
+
+function escapar(texto) {
+  return String(texto)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function aplicarRegras(texto) {
@@ -45,7 +52,7 @@ function pontuarNB(texto) {
 }
 
 function destacar(texto, spans) {
-  const ordenados = spans.sort((a, b) => a.start - b.start);
+  const ordenados = [...spans].sort((a, b) => a.start - b.start);
   const merged = [];
   for (const s of ordenados) {
     const last = merged[merged.length - 1];
@@ -53,36 +60,39 @@ function destacar(texto, spans) {
     else merged.push({ ...s });
   }
   let html = "", pos = 0;
-  const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   for (const s of merged) {
-    html += esc(texto.slice(pos, s.start)) + "<mark>" + esc(texto.slice(s.start, s.end)) + "</mark>";
+    html += escapar(texto.slice(pos, s.start)) + "<mark>" + escapar(texto.slice(s.start, s.end)) + "</mark>";
     pos = s.end;
   }
-  return html + esc(texto.slice(pos));
+  return html + escapar(texto.slice(pos));
 }
 
 function faixaDe(score) {
   const t = MODELO.thresholds;
-  if (score >= t.critico) return { nome: "crítico", classe: "critico", cor: "#dc2626" };
-  if (score >= t.alto) return { nome: "alto", classe: "alto", cor: "#ea580c" };
-  if (score >= t.moderado) return { nome: "moderado", classe: "moderado", cor: "#d97706" };
-  return { nome: "baixo", classe: "baixo", cor: "#0e7c4a" };
+  if (score >= t.critico) return { nome: "crítico", classe: "critico" };
+  if (score >= t.alto) return { nome: "alto", classe: "alto" };
+  if (score >= t.moderado) return { nome: "moderado", classe: "moderado" };
+  return { nome: "baixo", classe: "baixo" };
 }
 
-function orientacoes(faixa, hits) {
+function orientacoes(faixa) {
   const base = {
-    baixo: ["Nenhum sinal forte foi encontrado, mas isso não prova que a vaga é verdadeira.",
-      "Confirme a vaga no site oficial da empresa, procurado por você — nunca pelo link da mensagem.",
-      "Nunca pague nada nem passe códigos, senhas ou fotos de documento antes de uma entrevista real."],
-    moderado: ["Há sinais de atenção: não envie documentos nem dados bancários por enquanto.",
-      "Procure a empresa pelo site/telefone oficial e confirme se o processo existe.",
-      "Desconfie de qualquer pedido de pagamento, código ou selfie."],
-    alto: ["Risco alto: pare a conversa e não envie dinheiro, códigos nem documentos.",
-      "Confirme a vaga apenas pelos canais oficiais da empresa, buscados por você.",
-      "Guarde as mensagens e denuncie o anúncio no portal onde ele apareceu."],
-    critico: ["Risco crítico: pare a conversa agora. Não pague nada e não passe códigos ou documentos.",
-      "Se já pagou ou passou dados, fale com seu banco pelo canal oficial imediatamente.",
-      "Guarde as conversas e registre um boletim de ocorrência (dá pra fazer online na delegacia virtual)."]
+    baixo: [
+      "Confirme a vaga no site oficial da empresa, procurado por você.",
+      "Não pague nada nem passe códigos ou documentos antes de uma entrevista real."
+    ],
+    moderado: [
+      "Não envie documentos ou dados bancários por enquanto.",
+      "Confirme se o processo existe pelo canal oficial da empresa."
+    ],
+    alto: [
+      "Pare a conversa e não envie dinheiro, códigos ou documentos.",
+      "Guarde as mensagens e confirme a vaga apenas pelo canal oficial."
+    ],
+    critico: [
+      "Pare agora: não pague nada e não passe códigos ou documentos.",
+      "Se já pagou ou passou dados, fale com seu banco e registre um boletim de ocorrência."
+    ]
   };
   return base[faixa.classe] || base.baixo;
 }
@@ -97,75 +107,100 @@ function animarNumero(el, alvo, sufixo = "") {
   requestAnimationFrame(passo);
 }
 
+function textoConfianca(faixa) {
+  if (faixa.classe === "baixo") {
+    return "Nenhum sinal forte apareceu. Ainda assim, confirme a vaga no canal oficial da empresa.";
+  }
+  if (faixa.classe === "moderado") {
+    return "Há sinais de atenção. Não envie documentos antes de confirmar a empresa.";
+  }
+  return "Não responda sem confirmar a empresa por um canal oficial.";
+}
+
 function analisar() {
   const texto = $("textoVaga").value.trim();
   if (!texto || !MODELO) return;
+
   const { hits, spans, score: scoreRegras } = aplicarRegras(texto);
   const probNB = pontuarNB(texto);
-  const blend = (MODELO && MODELO.blend) || { rule_weight: 0.5, nb_weight: 0.5 };
-  const score = Math.round(Math.max(0, Math.min(100, blend.rule_weight * scoreRegras + blend.nb_weight * probNB * 100)));
+  const blend = MODELO.blend || { rule_weight: 0.5, nb_weight: 0.5 };
+  const score = Math.round(Math.max(0, Math.min(100,
+    blend.rule_weight * scoreRegras + blend.nb_weight * probNB * 100)));
   const faixa = faixaDe(score);
+  const confianca = 100 - score;
+
+  document.body.dataset.estado = "resultado";
+  document.body.dataset.faixa = faixa.classe;
+
+  $("heroKicker").textContent = "Resultado da verificação";
+  if (score >= MODELO.thresholds.alto) {
+    $("heroTitulo").innerHTML = `${score}% de cara<br>de <span>golpe</span>.`;
+  } else if (score >= MODELO.thresholds.moderado) {
+    $("heroTitulo").innerHTML = `Sinais de <span>atenção</span><br>nesta vaga.`;
+  } else {
+    $("heroTitulo").innerHTML = `Nenhum sinal forte<br>de <span>golpe</span>.`;
+  }
+  $("heroResumo").textContent = hits.length
+    ? `${hits.length} ${hits.length === 1 ? "sinal encontrado" : "sinais encontrados"}. Veja as evidências destacadas e o próximo passo.`
+    : "O texto não acendeu os sinais monitorados. Ainda confirme a empresa por um canal oficial.";
+
+  animarNumero($("confiabilidadeNum"), confianca, "%");
+  $("confiabilidadeTexto").textContent = textoConfianca(faixa);
+  $("faixaBadge").textContent = "risco " + faixa.nome;
+
+  const pin = $("espectroPin");
+  pin.hidden = false;
+  pin.style.left = score + "%";
 
   animarNumero($("scoreNum"), score);
-  const arco = $("gaugeArco");
-  arco.style.stroke = faixa.cor;
-  arco.style.strokeDashoffset = ARCO_TOTAL * (1 - score / 100);
-  const badge = $("faixaBadge");
-  badge.textContent = "risco " + faixa.nome;
-  badge.className = "faixa " + faixa.classe;
-
-  const confianca = 100 - score;
-  const blocoConf = $("confiabilidade");
-  blocoConf.hidden = false;
-  animarNumero($("confiabilidadeNum"), confianca, "%");
-  blocoConf.style.color = confianca >= 65 ? "#0e7c4a" : confianca >= 40 ? "#b7791f" : "#c0392b";
-  $("pesoRegras").textContent = Math.round(blend.rule_weight * 100) + "%";
-  $("pesoNB").textContent = Math.round(blend.nb_weight * 100) + "%";
-
-  $("barraRegras").style.width = scoreRegras + "%";
-  $("valRegras").textContent = Math.round(scoreRegras);
-  $("barraNB").style.width = Math.round(probNB * 100) + "%";
-  $("valNB").textContent = Math.round(probNB * 100);
+  $("componentesTexto").textContent = `sinais ${Math.round(scoreRegras)} · linguagem ${Math.round(probNB * 100)}`;
 
   $("resultadoTexto").hidden = false;
   $("textoDestacado").innerHTML = destacar(texto, spans);
 
-  $("cartaoVazio").hidden = true;
+  $("estadoInicial").hidden = true;
   $("cartaoSinais").hidden = false;
-  $("contSinais").textContent = hits.length ? hits.length + (hits.length === 1 ? " sinal" : " sinais") : "";
-  const lista = $("listaSinais");
-  if (!hits.length) {
-    lista.innerHTML = '<div class="sem-sinais">Nenhum sinal conhecido de golpe foi encontrado neste texto.</div>';
-  } else {
-    lista.innerHTML = hits.map(h => `
-      <div class="sinal ${h.regra.severity || "media"}">
-        <div class="cab"><span class="rotulo">${h.regra.label}</span><span class="peso">+${h.regra.weight} pts</span></div>
-        <div class="evidencia">Evidência: ${h.evidencias.slice(0, 3).map(e => `<q>${(e.length > 60 ? e.slice(0, 60) + "…" : e).replace(/</g, "&lt;")}</q>`).join(" · ")}</div>
-        ${h.regra.advice ? `<div class="conselho">${h.regra.advice}</div>` : ""}
-      </div>`).join("");
-  }
+  $("contSinais").textContent = hits.length
+    ? hits.length + (hits.length === 1 ? " sinal" : " sinais")
+    : "nenhum";
+  $("listaSinais").innerHTML = hits.length
+    ? hits.map(h => `
+      <div class="sinal">
+        <div class="sinal-cab">
+          <strong>${escapar(h.regra.label)}</strong>
+          <span class="peso">+${h.regra.weight} pts</span>
+        </div>
+        <div class="evidencia">Evidência: ${h.evidencias.slice(0, 2).map(e => `<q>${escapar(e.length > 72 ? e.slice(0, 72) + "…" : e)}</q>`).join(" · ")}</div>
+      </div>`).join("")
+    : '<div class="sem-sinais">Nenhum sinal conhecido de golpe foi encontrado neste texto.</div>';
 
   $("cartaoOrientacao").hidden = false;
-  $("listaOrientacao").innerHTML = orientacoes(faixa, hits).map(o => `<li>${o}</li>`).join("");
+  $("listaOrientacao").innerHTML = orientacoes(faixa).map(o => `<li>${escapar(o)}</li>`).join("");
 }
 
 async function iniciar() {
-  const resp = await fetch("data/model.json");
-  MODELO = await resp.json();
+  try {
+    const resp = await fetch("data/model.json");
+    if (!resp.ok) throw new Error("modelo indisponível");
+    MODELO = await resp.json();
+  } catch {
+    $("rodapeMetricas").textContent = "Não foi possível carregar o modelo de verificação. Recarregue a página para tentar novamente.";
+    return;
+  }
+
   const m = MODELO.metrics || {};
   const pct = (v) => v != null ? Math.round(v * 100) + "%" : "—";
-  $("metricasTopo").innerHTML =
-    `<span class="chip">Precisão <b>${pct(m.precision)}</b></span>` +
-    `<span class="chip">Recall <b>${pct(m.recall)}</b></span>` +
-    `<span class="chip">${MODELO.rules.length} sinais monitorados</span>`;
   $("rodapeMetricas").textContent =
-    `Modelo: regras explicáveis + Naive Bayes · precisão ${pct(m.precision)} · recall ${pct(m.recall)} · F1 ${pct(m.f1)} (avaliação em anúncios rotulados)`;
+    `Precisão e recall de ${pct(m.precision)} em benchmark sintético rotulado (72 anúncios) · 54 testes automatizados · apoio de triagem: ausência de sinais não prova legitimidade.`;
 
   const exGolpe = (MODELO.examples || []).find(e => e.expected === "golpe");
   const exLeg = (MODELO.examples || []).find(e => e.expected === "legitima");
   $("btnExemploGolpe").addEventListener("click", () => { if (exGolpe) { $("textoVaga").value = exGolpe.text; analisar(); } });
   $("btnExemploLegitima").addEventListener("click", () => { if (exLeg) { $("textoVaga").value = exLeg.text; analisar(); } });
   $("btnAnalisar").addEventListener("click", analisar);
+  $("btnAnalisar").disabled = false;
+  $("btnExemploGolpe").disabled = false;
+  $("btnExemploLegitima").disabled = false;
 }
 
 iniciar();

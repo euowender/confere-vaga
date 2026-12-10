@@ -6,92 +6,90 @@
 <title>confere-vaga — essa vaga é golpe?</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<header class="topo">
-  <div class="marca">
-    <div class="escudo" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="#0e7c4a"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<body data-estado="inicial" data-faixa="inicial">
+<div class="page">
+  <header class="topo">
+    <div class="marca">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11C7.5 19.5 4 16 4 11V5l8-3z" stroke="currentColor" stroke-width="2"/><path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <strong>confere-vaga</strong>
+        <span>verificador de vagas</span>
+      </div>
     </div>
-    <div>
-      <h1>confere-vaga</h1>
-      <p>Essa vaga é golpe? Cole o anúncio e confira antes de responder.</p>
-    </div>
-  </div>
-  <div class="metricas-topo" id="metricasTopo"></div>
-</header>
+    <span class="privacidade">Análise 100% no navegador</span>
+  </header>
 
-<main class="grade">
-  <section class="cartao entrada">
-    <h2>Anúncio da vaga</h2>
-    <p class="ajuda">Cole aqui o texto completo do anúncio ou da mensagem que você recebeu. A análise acontece no seu navegador — nada é enviado para servidor nenhum.</p>
-    <textarea id="textoVaga" rows="9" placeholder="Ex.: &quot;Vaga de atendente, salário R$ 2.500, envie seu currículo pelo portal da empresa...&quot;"></textarea>
-    <div class="acoes">
-      <button id="btnAnalisar" class="primario">Analisar vaga</button>
-      <button id="btnExemploGolpe" class="exemplo golpe">Testar com vaga golpe</button>
-      <button id="btnExemploLegitima" class="exemplo legitima">Testar com vaga legítima</button>
-    </div>
-    <div id="resultadoTexto" class="resultado-texto" hidden>
-      <h3>Texto analisado — trechos de atenção destacados</h3>
-      <div id="textoDestacado" class="texto-destacado"></div>
-    </div>
+  <section class="hero" aria-live="polite">
+    <p class="kicker" id="heroKicker">Antes de responder</p>
+    <h1 id="heroTitulo">Essa vaga é <span>golpe?</span></h1>
+    <p class="hero-resumo" id="heroResumo">Cole o anúncio e veja o risco, a confiabilidade estimada e as evidências no texto.</p>
   </section>
 
-  <aside class="coluna">
-    <section class="cartao medidor-cartao">
-      <h2>Risco de golpe</h2>
-      <div class="medidor">
-        <svg viewBox="0 0 200 115" class="gauge">
-          <path d="M15 105 A 88 88 0 0 1 185 105" fill="none" stroke="#e6ebf2" stroke-width="16" stroke-linecap="round"/>
-          <path id="gaugeArco" d="M15 105 A 88 88 0 0 1 185 105" fill="none" stroke="#0e7c4a" stroke-width="16" stroke-linecap="round" stroke-dasharray="277" stroke-dashoffset="277"/>
-        </svg>
-        <div class="medidor-numero"><span id="scoreNum">—</span><small>/100</small></div>
-        <div id="faixaBadge" class="faixa vazia">aguardando análise</div>
-        <div class="confiabilidade" id="confiabilidade" hidden>
-          <span class="confiabilidade-num" id="confiabilidadeNum">—</span>
-          <span class="confiabilidade-rotulo">de confiabilidade estimada</span>
-        </div>
+  <main class="grade">
+    <section class="painel entrada" aria-labelledby="tituloEntrada">
+      <div class="painel-topo">
+        <h2 id="tituloEntrada">1 · Cole o anúncio</h2>
+        <span>nada sai do seu navegador</span>
       </div>
-      <div class="componentes">
-        <div class="comp">
-          <span>Sinais de golpe (regras) · <span id="pesoRegras">50%</span></span>
-          <div class="barra"><div id="barraRegras"></div></div>
-          <b id="valRegras">—</b>
-        </div>
-        <div class="comp">
-          <span>Linguagem suspeita (modelo) · <span id="pesoNB">50%</span></span>
-          <div class="barra"><div id="barraNB"></div></div>
-          <b id="valNB">—</b>
-        </div>
+      <textarea id="textoVaga" placeholder="Cole aqui o texto completo do anúncio ou da mensagem que você recebeu..."></textarea>
+      <div class="acoes">
+        <button id="btnAnalisar" class="primario" disabled>Analisar vaga</button>
+        <button id="btnExemploGolpe" class="exemplo" disabled>Exemplo: golpe</button>
+        <button id="btnExemploLegitima" class="exemplo" disabled>Exemplo: legítima</button>
+      </div>
+      <div id="resultadoTexto" class="resultado-texto" hidden>
+        <h3>Evidências destacadas no texto</h3>
+        <div id="textoDestacado" class="texto-destacado"></div>
       </div>
     </section>
 
-    <section class="cartao" id="cartaoSinais" hidden>
-      <h2>Sinais detectados <span id="contSinais" class="contador"></span></h2>
-      <div id="listaSinais"></div>
-    </section>
+    <aside class="painel veredito" aria-labelledby="tituloVeredito">
+      <div class="painel-topo">
+        <h2 id="tituloVeredito">2 · Confiabilidade da vaga</h2>
+        <span id="faixaBadge" class="faixa">aguardando análise</span>
+      </div>
 
-    <section class="cartao orientacao" id="cartaoOrientacao" hidden>
-      <h2>O que fazer agora</h2>
-      <ul id="listaOrientacao"></ul>
-    </section>
+      <div class="confianca">
+        <strong id="confiabilidadeNum">—%</strong>
+        <p id="confiabilidadeTexto">Cole um anúncio para ver quantos por cento esta vaga parece confiável.</p>
+      </div>
 
-    <section class="cartao vazio" id="cartaoVazio">
-      <h2>Como funciona</h2>
-      <ol>
-        <li>Cole o anúncio ou toque num exemplo.</li>
-        <li>O confere-vaga procura os sinais clássicos de golpe de emprego e analisa a linguagem do texto.</li>
-        <li>Você recebe o risco, as evidências destacadas e o que fazer em seguida.</li>
-      </ol>
-      <p class="nota">Apoio de triagem: nenhum sinal encontrado não prova que a vaga é verdadeira. Na dúvida, confirme sempre pelo site oficial da empresa.</p>
-    </section>
-  </aside>
-</main>
+      <div class="espectro" aria-hidden="true">
+        <span id="espectroPin" hidden></span>
+      </div>
+      <div class="espectro-rotulos" aria-hidden="true">
+        <span>confiável</span><span>atenção</span><span>golpe</span>
+      </div>
 
-<footer>
-  <span id="rodapeMetricas"></span>
-  <span>Análise 100% local, no seu navegador · Projeto de portfólio — apoio de triagem, não substitui a confirmação oficial</span>
-</footer>
+      <div class="score-linha">
+        <strong><span id="scoreNum">—</span>/100</strong>
+        <span>risco de golpe</span>
+        <span id="componentesTexto">sinais + linguagem</span>
+      </div>
 
+      <div id="estadoInicial" class="passos">
+        <p><b>Como funciona:</b> cole o texto, toque em analisar e confira as evidências antes de responder.</p>
+      </div>
+
+      <section id="cartaoSinais" class="bloco-resultado" hidden>
+        <div class="bloco-topo">
+          <h3>3 · Sinais detectados</h3>
+          <span id="contSinais"></span>
+        </div>
+        <div id="listaSinais" class="lista-sinais"></div>
+      </section>
+
+      <section id="cartaoOrientacao" class="bloco-resultado orientacao" hidden>
+        <h3>O que fazer agora</h3>
+        <ul id="listaOrientacao"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="rodapeMetricas">Carregando o modelo de verificação...</footer>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
