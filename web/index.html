@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>confere-vaga — essa vaga é golpe?</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <div class="escudo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="#0e7c4a"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <h1>confere-vaga</h1>
+      <p>Essa vaga é golpe? Cole o anúncio e confira antes de responder.</p>
+    </div>
+  </div>
+  <div class="metricas-topo" id="metricasTopo"></div>
+</header>
+
+<main class="grade">
+  <section class="cartao entrada">
+    <h2>Anúncio da vaga</h2>
+    <p class="ajuda">Cole aqui o texto completo do anúncio ou da mensagem que você recebeu. A análise acontece no seu navegador — nada é enviado para servidor nenhum.</p>
+    <textarea id="textoVaga" rows="9" placeholder="Ex.: &quot;Vaga de atendente, salário R$ 2.500, envie seu currículo pelo portal da empresa...&quot;"></textarea>
+    <div class="acoes">
+      <button id="btnAnalisar" class="primario">Analisar vaga</button>
+      <button id="btnExemploGolpe" class="exemplo golpe">Testar com vaga golpe</button>
+      <button id="btnExemploLegitima" class="exemplo legitima">Testar com vaga legítima</button>
+    </div>
+    <div id="resultadoTexto" class="resultado-texto" hidden>
+      <h3>Texto analisado — trechos de atenção destacados</h3>
+      <div id="textoDestacado" class="texto-destacado"></div>
+    </div>
+  </section>
+
+  <aside class="coluna">
+    <section class="cartao medidor-cartao">
+      <h2>Risco de golpe</h2>
+      <div class="medidor">
+        <svg viewBox="0 0 200 115" class="gauge">
+          <path d="M15 105 A 88 88 0 0 1 185 105" fill="none" stroke="#e6ebf2" stroke-width="16" stroke-linecap="round"/>
+          <path id="gaugeArco" d="M15 105 A 88 88 0 0 1 185 105" fill="none" stroke="#0e7c4a" stroke-width="16" stroke-linecap="round" stroke-dasharray="277" stroke-dashoffset="277"/>
+        </svg>
+        <div class="medidor-numero"><span id="scoreNum">—</span><small>/100</small></div>
+        <div id="faixaBadge" class="faixa vazia">aguardando análise</div>
+      </div>
+      <div class="componentes">
+        <div class="comp">
+          <span>Sinais de golpe (regras) · 65%</span>
+          <div class="barra"><div id="barraRegras"></div></div>
+          <b id="valRegras">—</b>
+        </div>
+        <div class="comp">
+          <span>Linguagem suspeita (modelo) · 35%</span>
+          <div class="barra"><div id="barraNB"></div></div>
+          <b id="valNB">—</b>
+        </div>
+      </div>
+    </section>
+
+    <section class="cartao" id="cartaoSinais" hidden>
+      <h2>Sinais detectados <span id="contSinais" class="contador"></span></h2>
+      <div id="listaSinais"></div>
+    </section>
+
+    <section class="cartao orientacao" id="cartaoOrientacao" hidden>
+      <h2>O que fazer agora</h2>
+      <ul id="listaOrientacao"></ul>
+    </section>
+
+    <section class="cartao vazio" id="cartaoVazio">
+      <h2>Como funciona</h2>
+      <ol>
+        <li>Cole o anúncio ou toque num exemplo.</li>
+        <li>O confere-vaga procura os sinais clássicos de golpe de emprego e analisa a linguagem do texto.</li>
+        <li>Você recebe o risco, as evidências destacadas e o que fazer em seguida.</li>
+      </ol>
+      <p class="nota">Apoio de triagem: nenhum sinal encontrado não prova que a vaga é verdadeira. Na dúvida, confirme sempre pelo site oficial da empresa.</p>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <span id="rodapeMetricas"></span>
+  <span>Análise 100% local, no seu navegador · Projeto de portfólio — apoio de triagem, não substitui a confirmação oficial</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

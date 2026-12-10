@@ -1,0 +1,16 @@
+{
+  "test_size": 72,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "accuracy": 1.0,
+  "confusion_matrix": {
+    "tp": 36,
+    "fp": 0,
+    "tn": 36,
+    "fn": 0
+  },
+  "note": "Synthetic labelled dataset (see dataset.py); metrics describe this benchmark, not real-world job boards.",
+  "train_size": 168,
+  "dataset_size": 240
+}

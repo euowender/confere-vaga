@@ -1,0 +1,1828 @@
+{
+  "rules": [
+    {
+      "id": "pede_pagamento",
+      "label": "Pede pagamento ao candidato",
+      "weight": 30,
+      "patterns": [
+        "(pague|pagamento|deposite|deposito|pix|taxa|transferencia).{0,50}(treinamento|exame|uniforme|kit|material|inscricao|matricula|curso)",
+        "taxa de (inscricao|treinamento|matricula)",
+        "pagamento antecipado",
+        "pix de r\\$"
+      ]
+    },
+    {
+      "id": "pede_codigo",
+      "label": "Pede código de verificação ou senha",
+      "weight": 30,
+      "patterns": [
+        "codigo de verificacao",
+        "(passe|envie|informe|me passe).{0,30}codigo.{0,30}(sms|celular|verificacao)",
+        "(informe|envie|passe).{0,20}senha"
+      ]
+    },
+    {
+      "id": "pagamento_por_tarefas",
+      "label": "Promete pagamento por tarefas simples",
+      "weight": 25,
+      "patterns": [
+        "curtindo videos|curta videos|curtir videos",
+        "avaliando produtos|avaliar produtos",
+        "(pagamento|receba|ganhe).{0,30}por (tarefa|cada tarefa)",
+        "seguindo perfis|seguir perfis"
+      ]
+    },
+    {
+      "id": "pede_dados_bancarios",
+      "label": "Pede dados bancários ou do cartão",
+      "weight": 20,
+      "patterns": [
+        "dados bancarios",
+        "agencia e conta",
+        "numero do cartao",
+        "conta corrente para (depositar|cadastro)"
+      ]
+    },
+    {
+      "id": "pede_documentos_antes",
+      "label": "Pede foto de documento ou selfie antes da entrevista",
+      "weight": 18,
+      "patterns": [
+        "(envie|mande|foto|copia).{0,40}(rg|cpf|documento|selfie)",
+        "selfie (com|segurando) (o )?documento"
+      ]
+    },
+    {
+      "id": "salario_irreal",
+      "label": "Salário irreal para a função",
+      "weight": 20,
+      "patterns": [
+        "r\\$\\s*[3-9]\\d{2,}(?:,\\d{2})?\\s*(por|/)\\s*(dia|semana)",
+        "sem experiencia.{0,60}r\\$\\s*[5-9]\\d{3}",
+        "r\\$\\s*1[0-9]\\.\\d{3}.{0,40}(iniciante|sem experiencia|2 horas)"
+      ]
+    },
+    {
+      "id": "contato_whatsapp_pessoal",
+      "label": "Contato apenas por WhatsApp pessoal",
+      "weight": 12,
+      "patterns": [
+        "chama no zap",
+        "me chama no whatsapp",
+        "whatsapp pessoal",
+        "chamar no whatsapp \\(?\\d{2}\\)?\\s*9\\d{4}"
+      ]
+    },
+    {
+      "id": "urgencia",
+      "label": "Urgência artificial para decidir",
+      "weight": 10,
+      "patterns": [
+        "comece hoje",
+        "ultimas vagas",
+        "vagas limitadas",
+        "so hoje",
+        "contratacao imediata",
+        "inicio imediato.{0,30}(urgente|hoje|ja)"
+      ]
+    },
+    {
+      "id": "link_encurtado",
+      "label": "Usa link encurtado que esconde o destino",
+      "weight": 10,
+      "patterns": [
+        "bit\\.ly/",
+        "tinyurl\\.com/",
+        "abre\\.ai/",
+        "is\\.gd/",
+        "link encurtado"
+      ]
+    },
+    {
+      "id": "empresa_generica",
+      "label": "Empresa não identificada (genérica ou confidencial)",
+      "weight": 10,
+      "patterns": [
+        "empresa confidencial",
+        "grande empresa do ramo",
+        "empresa do ramo",
+        "empresa de grande porte (esta|busca|contrata)"
+      ]
+    },
+    {
+      "id": "erros_portugues",
+      "label": "Erros graves de português no anúncio",
+      "weight": 8,
+      "patterns": [
+        "\\b(otima|escelente|dinhero|aproveita|voce|nao perca|ganhando bem)\\b"
+      ]
+    },
+    {
+      "id": "sem_processo_seletivo",
+      "label": "Sem processo seletivo (contratação direta sem entrevista)",
+      "weight": 8,
+      "patterns": [
+        "sem entrevista",
+        "sem processo seletivo",
+        "nao precisa de curriculo",
+        "contratacao direta pelo whatsapp"
+      ],
+      "absence_of": [
+        "entrevista",
+        "processo seletivo",
+        "curriculo",
+        "triagem",
+        "etapas"
+      ]
+    }
+  ],
+  "salary_medians": {
+    "auxiliar administrativo": 2300,
+    "atendente": 2400,
+    "vendedor": 2800,
+    "operador de caixa": 2200,
+    "programador": 4500,
+    "analista de suporte": 3800,
+    "motorista": 3400,
+    "recepcionista": 2300,
+    "estoquista": 2250,
+    "marketing": 3200,
+    "auxiliar": 2200
+  },
+  "nb": {
+    "prior": {
+      "golpe": -0.6931,
+      "legitima": -0.6931
+    },
+    "tokens": {
+      "remoto": {
+        "golpe": -4.0785,
+        "legitima": -9.0298
+      },
+      "inscricao": {
+        "golpe": -4.0904,
+        "legitima": -9.0298
+      },
+      "link": {
+        "golpe": -4.1267,
+        "legitima": -9.0298
+      },
+      "via": {
+        "golpe": -4.2585,
+        "legitima": -9.0298
+      },
+      "vagas": {
+        "golpe": -4.3941,
+        "legitima": -9.0298
+      },
+      "trabalho": {
+        "golpe": -4.4436,
+        "legitima": -9.0298
+      },
+      "casa": {
+        "golpe": -4.5509,
+        "legitima": -9.0298
+      },
+      "sua": {
+        "golpe": -4.6925,
+        "legitima": -9.0298
+      },
+      "brasil": {
+        "golpe": -4.7145,
+        "legitima": -9.0298
+      },
+      "vale": {
+        "golpe": -8.5212,
+        "legitima": -4.3758
+      },
+      "whatsapp": {
+        "golpe": -4.9103,
+        "legitima": -9.0298
+      },
+      "urgente": {
+        "golpe": -4.9103,
+        "legitima": -9.0298
+      },
+      "sem": {
+        "golpe": -4.9948,
+        "legitima": -9.0298
+      },
+      "hoje": {
+        "golpe": -5.0247,
+        "legitima": -9.0298
+      },
+      "nao": {
+        "golpe": -5.0247,
+        "legitima": -9.0298
+      },
+      "ltda": {
+        "golpe": -8.5212,
+        "legitima": -4.5411
+      },
+      "imperdivel": {
+        "golpe": -5.0554,
+        "legitima": -9.0298
+      },
+      "pagamento": {
+        "golpe": -5.0872,
+        "legitima": -9.0298
+      },
+      "br": {
+        "golpe": -8.5212,
+        "legitima": -4.5871
+      },
+      "0001": {
+        "golpe": -8.5212,
+        "legitima": -4.5871
+      },
+      "na": {
+        "golpe": -8.5212,
+        "legitima": -4.5871
+      },
+      "cnpj": {
+        "golpe": -8.5212,
+        "legitima": -4.5871
+      },
+      "confidencial": {
+        "golpe": -5.12,
+        "legitima": -9.0298
+      },
+      "sa": {
+        "golpe": -8.5212,
+        "legitima": -4.6353
+      },
+      "comecar": {
+        "golpe": -5.189,
+        "legitima": -9.0298
+      },
+      "grande": {
+        "golpe": -5.189,
+        "legitima": -9.0298
+      },
+      "contratando": {
+        "golpe": -5.189,
+        "legitima": -9.0298
+      },
+      "todo": {
+        "golpe": -5.189,
+        "legitima": -9.0298
+      },
+      "98765": {
+        "golpe": -5.2253,
+        "legitima": -9.0298
+      },
+      "4321": {
+        "golpe": -5.2253,
+        "legitima": -9.0298
+      },
+      "cadastro": {
+        "golpe": -5.2253,
+        "legitima": -9.0298
+      },
+      "contratacao": {
+        "golpe": -5.2631,
+        "legitima": -9.0298
+      },
+      "foto": {
+        "golpe": -5.3023,
+        "legitima": -9.0298
+      },
+      "conta": {
+        "golpe": -5.3023,
+        "legitima": -9.0298
+      },
+      "documento": {
+        "golpe": -5.3023,
+        "legitima": -9.0298
+      },
+      "esta": {
+        "golpe": -5.3023,
+        "legitima": -9.0298
+      },
+      "corporativo": {
+        "golpe": -8.5212,
+        "legitima": -4.7957
+      },
+      "area": {
+        "golpe": -8.5212,
+        "legitima": -4.7957
+      },
+      "confirmar": {
+        "golpe": -5.3431,
+        "legitima": -9.0298
+      },
+      "dados": {
+        "golpe": -5.3431,
+        "legitima": -9.0298
+      },
+      "codigo": {
+        "golpe": -5.4767,
+        "legitima": -9.0298
+      },
+      "tarefa": {
+        "golpe": -5.4767,
+        "legitima": -9.0298
+      },
+      "rapido": {
+        "golpe": -5.5255,
+        "legitima": -9.0298
+      },
+      "perca": {
+        "golpe": -5.5255,
+        "legitima": -9.0298
+      },
+      "transporte": {
+        "golpe": -8.5212,
+        "legitima": -5.0595
+      },
+      "oferecemos": {
+        "golpe": -8.5212,
+        "legitima": -5.0595
+      },
+      "os": {
+        "golpe": -5.5767,
+        "legitima": -9.0298
+      },
+      "3": {
+        "golpe": -8.5212,
+        "legitima": -5.098
+      },
+      "celular": {
+        "golpe": -5.688,
+        "legitima": -9.0298
+      },
+      "contratacoes": {
+        "golpe": -5.688,
+        "legitima": -9.0298
+      },
+      "ramo": {
+        "golpe": -5.688,
+        "legitima": -9.0298
+      },
+      "ao": {
+        "golpe": -5.688,
+        "legitima": -9.0298
+      },
+      "ganhe": {
+        "golpe": -5.688,
+        "legitima": -9.0298
+      },
+      "cpf": {
+        "golpe": -5.688,
+        "legitima": -9.0298
+      },
+      "semana": {
+        "golpe": -5.688,
+        "legitima": -9.0298
+      },
+      "direto": {
+        "golpe": -5.688,
+        "legitima": -9.0298
+      },
+      "verificacao": {
+        "golpe": -5.7486,
+        "legitima": -9.0298
+      },
+      "rotinas": {
+        "golpe": -8.5212,
+        "legitima": -5.2686
+      },
+      "completo": {
+        "golpe": -8.5212,
+        "legitima": -5.2686
+      },
+      "funcao": {
+        "golpe": -8.5212,
+        "legitima": -5.2686
+      },
+      "plano": {
+        "golpe": -8.5212,
+        "legitima": -5.2686
+      },
+      "loginorte": {
+        "golpe": -8.5212,
+        "legitima": -5.2686
+      },
+      "analise": {
+        "golpe": -8.5212,
+        "legitima": -5.2686
+      },
+      "as": {
+        "golpe": -8.5212,
+        "legitima": -5.2686
+      },
+      "requisitos": {
+        "golpe": -8.5212,
+        "legitima": -5.2686
+      },
+      "ensino": {
+        "golpe": -8.5212,
+        "legitima": -5.2686
+      },
+      "profissional": {
+        "golpe": -8.5212,
+        "legitima": -5.2686
+      },
+      "constrular": {
+        "golpe": -8.5212,
+        "legitima": -5.2686
+      },
+      "triagem": {
+        "golpe": -8.5212,
+        "legitima": -5.2686
+      },
+      "me": {
+        "golpe": -5.8131,
+        "legitima": -9.0298
+      },
+      "produtos": {
+        "golpe": -5.8131,
+        "legitima": -9.0298
+      },
+      "renda": {
+        "golpe": -5.8131,
+        "legitima": -9.0298
+      },
+      "precisamos": {
+        "golpe": -5.8131,
+        "legitima": -9.0298
+      },
+      "trabalhe": {
+        "golpe": -5.8131,
+        "legitima": -9.0298
+      },
+      "avaliando": {
+        "golpe": -5.8131,
+        "legitima": -9.0298
+      },
+      "extra": {
+        "golpe": -5.8131,
+        "legitima": -9.0298
+      },
+      "so": {
+        "golpe": -5.8131,
+        "legitima": -9.0298
+      },
+      "que": {
+        "golpe": -5.8131,
+        "legitima": -9.0298
+      },
+      "sp": {
+        "golpe": -8.5212,
+        "legitima": -5.3162
+      },
+      "dia": {
+        "golpe": -5.8821,
+        "legitima": -9.0298
+      },
+      "rg": {
+        "golpe": -5.8821,
+        "legitima": -9.0298
+      },
+      "selfie": {
+        "golpe": -5.8821,
+        "legitima": -9.0298
+      },
+      "pra": {
+        "golpe": -5.8821,
+        "legitima": -9.0298
+      },
+      "videos": {
+        "golpe": -5.8821,
+        "legitima": -9.0298
+      },
+      "saudevida": {
+        "golpe": -8.5212,
+        "legitima": -5.4189
+      },
+      "alegre": {
+        "golpe": -8.5212,
+        "legitima": -5.4189
+      },
+      "porto": {
+        "golpe": -8.5212,
+        "legitima": -5.4189
+      },
+      "financeira": {
+        "golpe": -8.5212,
+        "legitima": -5.4189
+      },
+      "rs": {
+        "golpe": -8.5212,
+        "legitima": -5.4189
+      },
+      "chamar": {
+        "golpe": -5.9562,
+        "legitima": -9.0298
+      },
+      "emprego": {
+        "golpe": -5.9562,
+        "legitima": -9.0298
+      },
+      "numero": {
+        "golpe": -5.9562,
+        "legitima": -9.0298
+      },
+      "000": {
+        "golpe": -5.9562,
+        "legitima": -9.0298
+      },
+      "agencia": {
+        "golpe": -5.9562,
+        "legitima": -9.0298
+      },
+      "pix": {
+        "golpe": -5.9562,
+        "legitima": -9.0298
+      },
+      "informe": {
+        "golpe": -5.9562,
+        "legitima": -9.0298
+      },
+      "chama": {
+        "golpe": -5.9562,
+        "legitima": -9.0298
+      },
+      "antes": {
+        "golpe": -5.9562,
+        "legitima": -9.0298
+      },
+      "cartao": {
+        "golpe": -5.9562,
+        "legitima": -9.0298
+      },
+      "500": {
+        "golpe": -5.9562,
+        "legitima": -9.0298
+      },
+      "9": {
+        "golpe": -5.9562,
+        "legitima": -9.0298
+      },
+      "horizonte": {
+        "golpe": -8.5212,
+        "legitima": -5.4744
+      },
+      "imediata": {
+        "golpe": -6.0363,
+        "legitima": -9.0298
+      },
+      "poucas": {
+        "golpe": -6.0363,
+        "legitima": -9.0298
+      },
+      "seus": {
+        "golpe": -6.0363,
+        "legitima": -9.0298
+      },
+      "tempo": {
+        "golpe": -6.0363,
+        "legitima": -9.0298
+      },
+      "copia": {
+        "golpe": -6.0363,
+        "legitima": -9.0298
+      },
+      "restam": {
+        "golpe": -6.0363,
+        "legitima": -9.0298
+      },
+      "mande": {
+        "golpe": -6.0363,
+        "legitima": -9.0298
+      },
+      "liberar": {
+        "golpe": -6.0363,
+        "legitima": -9.0298
+      },
+      "ou": {
+        "golpe": -8.5212,
+        "legitima": -5.5333
+      },
+      "nosso": {
+        "golpe": -8.5212,
+        "legitima": -5.5333
+      },
+      "sao": {
+        "golpe": -8.5212,
+        "legitima": -5.5958
+      },
+      "techbrasil": {
+        "golpe": -8.5212,
+        "legitima": -5.5958
+      },
+      "varejo": {
+        "golpe": -8.5212,
+        "legitima": -5.5958
+      },
+      "voce": {
+        "golpe": -6.1233,
+        "legitima": -9.0298
+      },
+      "nem": {
+        "golpe": -6.1233,
+        "legitima": -9.0298
+      },
+      "engenharia": {
+        "golpe": -8.5212,
+        "legitima": -5.6625
+      },
+      "transportes": {
+        "golpe": -8.5212,
+        "legitima": -5.6625
+      },
+      "educamais": {
+        "golpe": -8.5212,
+        "legitima": -5.6976
+      },
+      "ponto": {
+        "golpe": -6.2186,
+        "legitima": -9.0298
+      },
+      "garanta": {
+        "golpe": -6.2186,
+        "legitima": -9.0298
+      },
+      "servicos": {
+        "golpe": -6.2186,
+        "legitima": -9.0298
+      },
+      "limitadas": {
+        "golpe": -6.2186,
+        "legitima": -9.0298
+      },
+      "passe": {
+        "golpe": -6.2186,
+        "legitima": -9.0298
+      },
+      "chegou": {
+        "golpe": -6.2186,
+        "legitima": -9.0298
+      },
+      "ja": {
+        "golpe": -6.2186,
+        "legitima": -9.0298
+      },
+      "colaboradores": {
+        "golpe": -6.2186,
+        "legitima": -9.0298
+      },
+      "iniciantes": {
+        "golpe": -6.2186,
+        "legitima": -9.0298
+      },
+      "refeicao": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "aprovacao": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "internas": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "alimentacao": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "localizada": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "participacao": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "selecao": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "apos": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "ate": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "saude": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "operacionais": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "inclui": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "recrutamento": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "janeiro": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "disponibilidade": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "rj": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "campinas": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "demandas": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "gestor": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "nos": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "rio": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "444": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "responsavel": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "cargo": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "assunto": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "pelas": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "sera": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "4": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "resultados": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "abaixo": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "1": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "medio": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "fim": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "informando": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "ano": {
+        "golpe": -8.5212,
+        "legitima": -5.7339
+      },
+      "00": {
+        "golpe": -4.8576,
+        "legitima": -7.6435
+      },
+      "333": {
+        "golpe": -8.5212,
+        "legitima": -5.8109
+      },
+      "55": {
+        "golpe": -8.5212,
+        "legitima": -5.8109
+      },
+      "clinicas": {
+        "golpe": -8.5212,
+        "legitima": -5.8109
+      },
+      "areas": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "segurando": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "tinyurl": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "ainda": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "diversas": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "precisa": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "quer": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "chance": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "porte": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "encurtado": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "quem": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "escelente": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "unica": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "interesse": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "essa": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "800": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "basta": {
+        "golpe": -6.324,
+        "legitima": -9.0298
+      },
+      "555": {
+        "golpe": -8.5212,
+        "legitima": -5.8517
+      },
+      "97654": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "treinamento": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "ultimas": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "fale": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "dinhero": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "um": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "comece": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "dinheiro": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "recrutador": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "referente": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "sair": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "aproveita": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "mesmo": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "3210": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "89": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "inicial": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "perfis": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "faca": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "cadastre": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "2026": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "urgencia": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "bit": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "zap": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "21": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "conosco": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "garantir": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "seguindo": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "cada": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "ly": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "curtindo": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "recebendo": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "disponiveis": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "finalize": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "concluida": {
+        "golpe": -6.4417,
+        "legitima": -9.0298
+      },
+      "666": {
+        "golpe": -8.5212,
+        "legitima": -5.9387
+      },
+      "44": {
+        "golpe": -8.5212,
+        "legitima": -5.9387
+      },
+      "pr": {
+        "golpe": -8.5212,
+        "legitima": -5.9853
+      },
+      "ce": {
+        "golpe": -8.5212,
+        "legitima": -5.9853
+      },
+      "prime": {
+        "golpe": -8.5212,
+        "legitima": -5.9853
+      },
+      "fortaleza": {
+        "golpe": -8.5212,
+        "legitima": -5.9853
+      },
+      "comercio": {
+        "golpe": -8.5212,
+        "legitima": -5.9853
+      },
+      "curitiba": {
+        "golpe": -8.5212,
+        "legitima": -5.9853
+      },
+      "sistemas": {
+        "golpe": -8.5212,
+        "legitima": -5.9853
+      },
+      "depositar": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "adiantamento": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "simples": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "curta": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "primeiro": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "receba": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "senha": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "responda": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "pesquisas": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "corrente": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "todos": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "receber": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "dias": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "bancarios": {
+        "golpe": -6.5753,
+        "legitima": -9.0298
+      },
+      "cursos": {
+        "golpe": -8.5212,
+        "legitima": -6.0853
+      },
+      "98": {
+        "golpe": -8.5212,
+        "legitima": -6.0853
+      },
+      "internos": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "comunicacao": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "unidade": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "interno": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "vt": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "dinamica": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "informatica": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "presencial": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "medico": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "apoio": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "candidaturas": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "etapas": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "devem": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "final": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "oficial": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "grupo": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "teste": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "recife": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "composto": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "buscamos": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "cursando": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "conhecimento": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "carreiras": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "organizado": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "clt": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "candidatar": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "pe": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "superior": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "atuar": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "portal": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "regime": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "carreira": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "basico": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "convenio": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "gratuitos": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "equipe": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "treinamentos": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "aberta": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "site": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "boa": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "atividades": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "desejaveis": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "pratico": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "vr": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "10": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "beneficios": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "anterior": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "curriculos": {
+        "golpe": -8.5212,
+        "legitima": -6.1966
+      },
+      "validar": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "candidatura": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "abre": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "agora": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "reservar": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "recebeu": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "sms": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "bem": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "horas": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "pessoal": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "preencha": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "antecipado": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "mais": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "ai": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "respondo": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "apenas": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "trabalhando": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "detalhes": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "adiantar": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "otima": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "direta": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "acesse": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "trabalhar": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "ganhando": {
+        "golpe": -6.7294,
+        "legitima": -9.0298
+      },
+      "765": {
+        "golpe": -8.5212,
+        "legitima": -6.3217
+      },
+      "33": {
+        "golpe": -8.5212,
+        "legitima": -6.3217
+      },
+      "paulo": {
+        "golpe": -8.5212,
+        "legitima": -6.3217
+      },
+      "22": {
+        "golpe": -8.5212,
+        "legitima": -6.3217
+      },
+      "66": {
+        "golpe": -8.5212,
+        "legitima": -6.3217
+      },
+      "432": {
+        "golpe": -8.5212,
+        "legitima": -6.3217
+      },
+      "77": {
+        "golpe": -8.5212,
+        "legitima": -6.3217
+      },
+      "2": {
+        "golpe": -6.7294,
+        "legitima": -4.5639
+      },
+      "777": {
+        "golpe": -8.5212,
+        "legitima": -6.4648
+      },
+      "88": {
+        "golpe": -8.5212,
+        "legitima": -6.4648
+      },
+      "salario": {
+        "golpe": -6.7294,
+        "legitima": -4.7957
+      },
+      "49": {
+        "golpe": -7.1349,
+        "legitima": -9.0298
+      },
+      "participar": {
+        "golpe": -7.1349,
+        "legitima": -9.0298
+      },
+      "necessario": {
+        "golpe": -7.1349,
+        "legitima": -9.0298
+      },
+      "pagar": {
+        "golpe": -7.1349,
+        "legitima": -9.0298
+      },
+      "taxa": {
+        "golpe": -7.1349,
+        "legitima": -9.0298
+      },
+      "70": {
+        "golpe": -8.5212,
+        "legitima": -6.6319
+      },
+      "678": {
+        "golpe": -8.5212,
+        "legitima": -6.6319
+      },
+      "belo": {
+        "golpe": -8.5212,
+        "legitima": -6.6319
+      },
+      "222": {
+        "golpe": -8.5212,
+        "legitima": -6.6319
+      },
+      "mg": {
+        "golpe": -8.5212,
+        "legitima": -6.6319
+      },
+      "345": {
+        "golpe": -8.5212,
+        "legitima": -6.6319
+      },
+      "curriculo": {
+        "golpe": -6.324,
+        "legitima": -4.4759
+      },
+      "agrovale": {
+        "golpe": -8.5212,
+        "legitima": -6.7272
+      },
+      "empresa": {
+        "golpe": -4.4607,
+        "legitima": -6.1966
+      },
+      "vaga": {
+        "golpe": -4.4781,
+        "legitima": -6.1966
+      },
+      "03": {
+        "golpe": -8.5212,
+        "legitima": -6.8326
+      },
+      "recepcionista": {
+        "golpe": -5.1539,
+        "legitima": -6.8326
+      },
+      "seletivo": {
+        "golpe": -6.2186,
+        "legitima": -4.5871
+      },
+      "estudo": {
+        "golpe": -7.4226,
+        "legitima": -9.0298
+      },
+      "precisar": {
+        "golpe": -7.4226,
+        "legitima": -9.0298
+      },
+      "5": {
+        "golpe": -8.5212,
+        "legitima": -7.0839
+      },
+      "alimentos": {
+        "golpe": -8.5212,
+        "legitima": -7.0839
+      },
+      "45": {
+        "golpe": -8.5212,
+        "legitima": -7.0839
+      },
+      "71": {
+        "golpe": -8.5212,
+        "legitima": -7.0839
+      },
+      "26": {
+        "golpe": -8.5212,
+        "legitima": -7.0839
+      },
+      "por": {
+        "golpe": -4.7835,
+        "legitima": -6.1966
+      },
+      "processo": {
+        "golpe": -5.9562,
+        "legitima": -4.5871
+      },
+      "do": {
+        "golpe": -3.9673,
+        "legitima": -5.2686
+      },
+      "888": {
+        "golpe": -8.5212,
+        "legitima": -7.238
+      },
+      "mail": {
+        "golpe": -6.0363,
+        "legitima": -4.7957
+      },
+      "material": {
+        "golpe": -7.828,
+        "legitima": -9.0298
+      },
+      "75": {
+        "golpe": -6.7294,
+        "legitima": -7.9312
+      },
+      "uniforme": {
+        "golpe": -7.828,
+        "legitima": -9.0298
+      },
+      "120": {
+        "golpe": -7.828,
+        "legitima": -9.0298
+      },
+      "kit": {
+        "golpe": -7.828,
+        "legitima": -9.0298
+      },
+      "deposite": {
+        "golpe": -7.828,
+        "legitima": -9.0298
+      },
+      "04": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "48": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "239": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "74": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "790": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "53": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "18": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "14": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "414": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "87": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "83": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "58": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "745": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "63": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "97": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "07": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "94": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "85": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "759": {
+        "golpe": -8.5212,
+        "legitima": -7.4203
+      },
+      "11": {
+        "golpe": -5.2253,
+        "legitima": -6.3217
+      },
+      "auxiliar": {
+        "golpe": -5.8131,
+        "legitima": -6.8326
+      },
+      "administrativo": {
+        "golpe": -5.8131,
+        "legitima": -6.8326
+      },
+      "exame": {
+        "golpe": -6.7294,
+        "legitima": -5.7339
+      },
+      "admissional": {
+        "golpe": -6.7294,
+        "legitima": -5.7339
+      },
+      "com": {
+        "golpe": -4.671,
+        "legitima": -3.6779
+      },
+      "em": {
+        "golpe": -5.5767,
+        "legitima": -4.5871
+      },
+      "entrevista": {
+        "golpe": -5.3023,
+        "legitima": -4.3202
+      },
+      "a": {
+        "golpe": -5.4767,
+        "legitima": -4.5871
+      },
+      "999": {
+        "golpe": -8.5212,
+        "legitima": -7.6435
+      },
+      "para": {
+        "golpe": -3.2533,
+        "legitima": -4.1098
+      },
+      "se": {
+        "golpe": -5.3431,
+        "legitima": -6.1966
+      },
+      "oportunidade": {
+        "golpe": -4.9103,
+        "legitima": -5.7339
+      },
+      "analista": {
+        "golpe": -5.3857,
+        "legitima": -6.1966
+      },
+      "r": {
+        "golpe": -4.6294,
+        "legitima": -3.8999
+      },
+      "experiencia": {
+        "golpe": -5.9562,
+        "legitima": -5.2686
+      },
+      "rh": {
+        "golpe": -4.9948,
+        "legitima": -4.3202
+      }
+    }
+  },
+  "blend": {
+    "rule_weight": 0.5,
+    "nb_weight": 0.5
+  },
+  "classify_at": 50,
+  "thresholds": {
+    "moderado": 35,
+    "alto": 60,
+    "critico": 85
+  },
+  "metrics": {
+    "test_size": 72,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "confusion_matrix": {
+      "tp": 36,
+      "fp": 0,
+      "tn": 36,
+      "fn": 0
+    },
+    "note": "Synthetic labelled dataset (see dataset.py); metrics describe this benchmark, not real-world job boards."
+  },
+  "examples": [
+    {
+      "title": "Atendente de Loja remoto",
+      "text": "Atendente de Loja remoto\n\nOportunidade imperdível para Atendente de Loja, trabalho de casa. Empresa do ramo de serviços busca colaboradores para trabalho remoto. Para garantir sua vaga, faça um Pix de R$ 89,90 referente ao treinamento inicial. Contratação sem processo seletivo, direto ao ponto.\n\nvia link de inscrição",
+      "expected": "golpe",
+      "score": 74,
+      "band": "alto"
+    },
+    {
+      "title": "Motorista Entregador remoto",
+      "text": "Motorista Entregador remoto\nRH Contratações\nVaga de Motorista Entregador para trabalho remoto em todo o Brasil. Ganhe R$ 800,00 por dia de casa, sem precisar de experiência nem estudo. Envie foto do RG e do CPF e uma selfie com o documento para adiantar seu cadastro. Precisamos da sua agência e conta corrente para depositar o adiantamento.\nR$ 12.000,00\nvia link de inscrição",
+      "expected": "golpe",
+      "score": 83,
+      "band": "alto"
+    },
+    {
+      "title": "Assistente de Marketing remoto",
+      "text": "Assistente de Marketing remoto\nRH Contratações\nEstamos contratando Assistente de Marketing com início imediato. Para confirmar, informe o código de verificação e a senha do seu e-mail. Empresa do ramo de serviços busca colaboradores para trabalho remoto.\n\nvia link de inscrição",
+      "expected": "golpe",
+      "score": 74,
+      "band": "alto"
+    },
+    {
+      "title": "Analista de Suporte — Porto Alegre/RS",
+      "text": "Analista de Suporte — Porto Alegre/RS\nAgroVale Alimentos LTDA\nA AgroVale Alimentos LTDA (CNPJ 77.888.999/0001-00), localizada em Porto Alegre/RS, contrata Analista de Suporte. Requisitos: ensino médio completo, experiência de 1 ano na função e disponibilidade para início imediato. Oferecemos salário de R$ 4.226,26, vale-transporte, vale-refeição e plano de saúde. Processo seletivo: análise de currículo, entrevista com o RH e entrevista com o gestor da área. Envie seu currículo para o e-mail corporativo abaixo até o fim do mês.\nR$ 4.226,26\nrh@agrovale.com.br",
+      "expected": "legitima",
+      "score": 0,
+      "band": "baixo"
+    },
+    {
+      "title": "Estoquista — Belo Horizonte/MG",
+      "text": "Estoquista — Belo Horizonte/MG\nSaúdeVida Clínicas LTDA\nA SaúdeVida Clínicas LTDA (CNPJ 55.666.777/0001-88) busca Estoquista para atuar em Belo Horizonte/MG, em regime CLT. Requisitos desejáveis: experiência anterior na função e ensino superior cursando ou completo. Remuneração de R$ 2.389,03 mensais, com plano de carreira e treinamentos internos gratuitos. Nosso processo seletivo é composto por análise de currículo, dinâmica de grupo e entrevista final. Interessados devem se candidatar pelo site oficial da empresa.\nR$ 2.389,03\nrh@saúdevida.com.br",
+      "expected": "legitima",
+      "score": 0,
+      "band": "baixo"
+    },
+    {
+      "title": "Estoquista — Belo Horizonte/MG",
+      "text": "Estoquista — Belo Horizonte/MG\nEducaMais Cursos LTDA\nEstamos com uma vaga aberta para Estoquista na EducaMais Cursos LTDA (CNPJ 44.555.666/0001-77), unidade de Belo Horizonte/MG. Atividades: rotinas da área, atendimento interno e apoio à equipe. Buscamos profissional organizado, com boa comunicação e conhecimento básico de informática. Salário de R$ 2.754,04 + benefícios (VT, VR e convênio médico). As etapas do processo seletivo são: triagem de currículos, teste prático e entrevista presencial. Candidaturas pelo nosso portal de carreiras ou pelo e-mail corporativo.\nR$ 2.754,04\nrh@educamais.com.br",
+      "expected": "legitima",
+      "score": 0,
+      "band": "baixo"
+    }
+  ]
+}
